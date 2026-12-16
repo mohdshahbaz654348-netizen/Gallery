@@ -1,0 +1,504 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Shahbaj | Creative Gallery</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #090711;
+    color: white;
+}
+
+header {
+    padding: 25px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ffffff15;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #bd83ff;
+}
+
+.logo span {
+    color: white;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #bd83ff;
+}
+
+.hero {
+    text-align: center;
+    padding: 75px 20px 45px;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 6vw, 55px);
+    background: linear-gradient(90deg,#fff,#bd83ff);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+    color: #aaa;
+    margin-top: 15px;
+}
+
+.search-box {
+    max-width: 420px;
+    margin: 25px auto;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 15px 20px;
+    border-radius: 30px;
+    border: 1px solid #7143a0;
+    background: #171222;
+    color: white;
+    outline: none;
+}
+
+.filters {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.filters button {
+    padding: 10px 20px;
+    margin: 5px;
+    border: 1px solid #7045a0;
+    border-radius: 25px;
+    background: transparent;
+    color: white;
+    cursor: pointer;
+}
+
+.filters button.active,
+.filters button:hover {
+    background: #8b42d6;
+}
+
+.gallery {
+    padding: 0 7% 70px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+    gap: 22px;
+}
+
+.card {
+    position: relative;
+    height: 300px;
+    overflow: hidden;
+    border-radius: 18px;
+    background: #20172b;
+    transition: .3s;
+    animation: fadeIn .6s ease;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 10px 30px #8c38d555;
+}
+
+.card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    cursor: pointer;
+    transition: .5s;
+}
+
+.card:hover img {
+    transform: scale(1.1);
+    opacity: .8;
+}
+
+.info {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 20px;
+    background: linear-gradient(transparent,#000);
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+}
+
+.info h3 {
+    font-size: 17px;
+}
+
+.info p {
+    color: #ccc;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.like {
+    border: none;
+    background: #ffffff25;
+    color: white;
+    padding: 10px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.like.liked {
+    color: #ff4f88;
+}
+
+.empty {
+    text-align: center;
+    color: #aaa;
+    padding: 30px;
+    display: none;
+}
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    background: #000e;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    padding: 20px;
+}
+
+.lightbox img {
+    max-width: 90%;
+    max-height: 80vh;
+    border-radius: 15px;
+    object-fit: contain;
+}
+
+.close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 40px;
+    cursor: pointer;
+    color: white;
+}
+
+.download {
+    position: absolute;
+    bottom: 25px;
+    padding: 12px 25px;
+    background: #873ed1;
+    color: white;
+    border-radius: 25px;
+    text-decoration: none;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #888;
+    border-top: 1px solid #ffffff15;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width:600px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 0 8px;
+    }
+
+    .gallery {
+        padding: 0 15px 40px;
+        grid-template-columns: repeat(2,1fr);
+        gap: 12px;
+    }
+
+    .card {
+        height: 220px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">SHAHBAJ<span>.</span></div>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#about">About</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>My Creative Gallery</h1>
+    <p>Capturing moments, creating memories.</p>
+
+    <div class="search-box">
+        <input
+            type="text"
+            id="search"
+            placeholder="Search photos..."
+            oninput="filterGallery()"
+        >
+    </div>
+</section>
+
+<div class="filters">
+    <button class="active" onclick="setCategory('all',this)">All</button>
+    <button onclick="setCategory('nature',this)">Nature</button>
+    <button onclick="setCategory('city',this)">City</button>
+    <button onclick="setCategory('cars',this)">Cars</button>
+    <button onclick="setCategory('travel',this)">Travel</button>
+    <button onclick="setCategory('my photos',this)">My Photos</button>
+    <button onclick="setCategory('favorites',this)">♥ Favorites</button>
+</div>
+
+<section class="gallery" id="gallery"></section>
+
+<div class="empty" id="empty">
+    No photos found!
+</div>
+
+<div class="lightbox" id="lightbox">
+    <span class="close" onclick="closeImage()">×</span>
+    <img id="fullImage" src="" alt="Full size photo">
+    <a class="download" id="download" href="" download>Download Image</a>
+</div>
+
+<section id="about" style="text-align:center;padding:40px 20px">
+    <h2 style="color:#bd83ff">About My Gallery</h2>
+    <p style="color:#aaa;margin-top:12px">
+        A personal photography collection by Shahbaj.
+    </p>
+</section>
+
+<footer>
+    © 2026 Shahbaj | All Rights Reserved
+</footer>
+
+<script>
+
+const photos = [
+    {
+        title:"Mountain View",
+        category:"nature",
+        image:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800"
+    },
+    {
+        title:"Beautiful Forest",
+        category:"nature",
+        image:"https://images.unsplash.com/photo-1448375240586-882707db888b?w=800"
+    },
+    {
+        title:"Modern City",
+        category:"city",
+        image:"https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=800"
+    },
+    {
+        title:"City Night",
+        category:"city",
+        image:"https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=800"
+    },
+    {
+        title:"Luxury Car",
+        category:"cars",
+        image:"https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800"
+    },
+    {
+        title:"Sports Car",
+        category:"cars",
+        image:"https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=800"
+    },
+    {
+        title:"Travel Adventure",
+        category:"travel",
+        image:"https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800"
+    },
+    {
+        title:"Ocean View",
+        category:"nature",
+        image:"https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800"
+    },
+    {
+        title:"Beautiful Road",
+        category:"travel",
+        image:"https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=800"
+    },
+    {
+        title:"Architecture",
+        category:"city",
+        image:"https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=800"
+    },
+    {
+        title:"Adventure",
+        category:"travel",
+        image:"https://images.unsplash.com/photo-1500534623283-312aade485b7?w=800"
+    },
+    {
+        title:"Classic Car",
+        category:"cars",
+        image:"https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?w=800"
+    },
+    {
+        
+      title: "Shahbaj",
+      category: "my photos",
+      image: "./myphoto.jpeg"
+    },
+
+];
+
+let currentCategory = "all";
+let favorites = JSON.parse(localStorage.getItem("galleryFavorites") || "[]");
+
+function renderGallery() {
+
+    const gallery = document.getElementById("gallery");
+    const search = document.getElementById("search").value.toLowerCase();
+
+    gallery.innerHTML = "";
+
+    const filtered = photos.filter((photo,index) => {
+
+        const matchesSearch = photo.title.toLowerCase().includes(search);
+
+        const matchesCategory =
+            currentCategory === "all" ||
+            photo.category === currentCategory ||
+            (currentCategory === "favorites" && favorites.includes(index));
+
+        return matchesSearch && matchesCategory;
+    });
+
+    document.getElementById("empty").style.display =
+        filtered.length ? "none" : "block";
+
+    filtered.forEach(photo => {
+
+        const index = photos.indexOf(photo);
+        const liked = favorites.includes(index);
+
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const img = document.createElement("img");
+        img.src = photo.image;
+        img.alt = photo.title;
+        img.loading = "lazy";
+        img.onclick = () => openImage(photo.image);
+
+        const info = document.createElement("div");
+        info.className = "info";
+
+        const details = document.createElement("div");
+        const title = document.createElement("h3");
+        title.textContent = photo.title;
+
+        const category = document.createElement("p");
+        category.textContent = photo.category;
+
+        details.append(title,category);
+
+        const like = document.createElement("button");
+        like.className = "like" + (liked ? " liked" : "");
+        like.textContent = liked ? "♥" : "♡";
+
+        like.onclick = () => toggleLike(index);
+
+        info.append(details,like);
+        card.append(img,info);
+        gallery.appendChild(card);
+    });
+}
+
+function setCategory(category,button) {
+    currentCategory = category;
+
+    document.querySelectorAll(".filters button").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+    renderGallery();
+}
+
+function filterGallery() {
+    renderGallery();
+}
+
+function toggleLike(index) {
+
+    if(favorites.includes(index)) {
+        favorites = favorites.filter(i => i !== index);
+    } else {
+        favorites.push(index);
+    }
+
+    localStorage.setItem("galleryFavorites",JSON.stringify(favorites));
+    renderGallery();
+}
+
+function openImage(src) {
+    document.getElementById("lightbox").style.display = "flex";
+    document.getElementById("fullImage").src = src;
+    document.getElementById("download").href = src;
+}
+
+function closeImage() {
+    document.getElementById("lightbox").style.display = "none";
+}
+
+document.addEventListener("keydown",e => {
+    if(e.key === "Escape") closeImage();
+});
+
+document.getElementById("lightbox").addEventListener("click",e => {
+    if(e.target.id === "lightbox") closeImage();
+});
+
+renderGallery();
+
+</script>
+
+</body>
+</html>
+```
